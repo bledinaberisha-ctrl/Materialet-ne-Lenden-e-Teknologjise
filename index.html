@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <title>Materiale TIK</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(to bottom, #001f3f, #0074D9);
+            color: #fff;
+        }
+        header {
+            background-color: #001f3f;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 36px;
+            color: #00BFFF;
+        }
+        header p {
+            font-size: 20px;
+            margin-top: 5px;
+            color: #fff;
+        }
+        #description {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: rgba(0,0,0,0.5);
+            padding: 20px;
+            border-radius: 10px;
+            font-size: 18px;
+            line-height: 1.5;
+        }
+        #login {
+            text-align: center;
+            margin: 30px auto;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            width: 200px;
+            border-radius: 5px;
+            border: none;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-left: 10px;
+            border-radius: 5px;
+            border: none;
+            background-color: #00BFFF;
+            color: #001f3f;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0074D9;
+            color: #fff;
+        }
+        #error {
+            margin-top: 10px;
+            color: #ff4d4d;
+        }
+        .materials {
+            display: none;
+            padding: 20px;
+            max-width: 900px;
+            margin: auto;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 10px;
+        }
+        .materials h2 {
+            text-align: center;
+            color: #00BFFF;
+        }
+        footer {
+            text-align: center;
+            margin: 50px 0;
+            font-size: 14px;
+            color: #ccc;
+        }
+        a {
+            color: #00BFFF;
+            font-size: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Lënda e Teknologjisë</h1>
+    <p>Mësimdhënëse: MSc. Bledina Berisha</p>
+</header>
+
+<div id="description">
+    <p>
+        Lënda e Teknologjisë synon të zhvillojë tek nxënësit njohuritë bazë dhe të avancuara
+        mbi kompjuterët, programimin, internetin, dizajnin digjital dhe përdorimin e sigurt të teknologjisë.
+    </p>
+</div>
+
+<div id="login">
+    <label for="code">Fut kodin e klasës për të hyrë:</label><br><br>
+    <input type="text" id="code" maxlength="3" placeholder="Kodi 3-shifror">
+    <button onclick="checkCode()">Kyçu</button>
+    <p id="error"></p>
+</div>
+
+<!-- Materialet për secilën klasë -->
+<div id="class6" class="materials">
+    <h2>Materialet e Klasës së 6-të</h2>
+    <a href="mesimi_klasa_6.pdf" target="_blank">📘 Shiko materialin</a>
+</div>
+
+<div id="class7" class="materials">
+    <h2>Materialet e Klasës së 7-të</h2>
+    <a href="mesimi_klasa_7.pdf" target="_blank">📗 Shiko materialin</a>
+</div>
+
+<div id="class8" class="materials">
+    <h2>Materialet e Klasës së 8-të</h2>
+    <a href="mesimi_klasa_8.pdf" target="_blank">📙 Shiko materialin</a>
+</div>
+
+<div id="class9" class="materials">
+    <h2>Materialet e Klasës së 9-të</h2>
+    <a href="mesimi_klasa_9.pdf" target="_blank">📕 Shiko materialin</a>
+</div>
+
+<footer>
+    © 2025 SHFMU "XHEVAT BERISHA" - Materialet e Lëndës së Teknologjisë
+</footer>
+
+<script>
+    const classCodes = {
+        "135": "class6",
+        "246": "class7",
+        "357": "class8",
+        "468": "class9"
+    };
+
+    function checkCode() {
+        const code = document.getElementById("code").value;
+        const error = document.getElementById("error");
+        const loginDiv = document.getElementById("login");
+
+        if(classCodes[code]) {
+            loginDiv.style.display = "none";
+            document.getElementById(classCodes[code]).style.display = "block";
+        } else {
+            error.textContent = "Kodi është i gabuar!";
+        }
+    }
+</script>
+
+</body>
+</html>
